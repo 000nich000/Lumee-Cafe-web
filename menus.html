@@ -1,76 +1,133 @@
 <!DOCTYPE html>
-<html lang='En'>
+<html lang="en">
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumee cafe</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-       .covertest img{
-         width: 100%;
-         height: auto;
-         display: block;
-       }
-
-         .covertest2 img{
-         width: 100%;
-         height: auto;
-         display: block;
-         margin-bottom: 105px;
-       }
-
-
-       .gallery {
-         display: inline-block;
-         border: 1px solid;
-         margin: 15px;
-         width: 250px;
-         background-color: white;
-         text-align: center;
-       }
-
-       .gallery img {
-       width: 100%;
-       height:auto;
-       }
-
-       .description{
-         padding: 10px;
-         font-weight: bold;
-       }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumee cafe</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <header>
-      <a href="index.html"class="logo">LUMEE</a>
+
+  <header>
+    <a href="index.html" class="logo">LUMEE</a>
+    <nav>
       <ul>
-         <li><a href="about us.html">about us</a></li>
-         <li><a href="menus.html">Menus</a></li>
-         <li><a href="locations.html">Locations</a></li>
-         <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="about us.html">About us</a></li>
+        <li><a href="menus.html">Menus</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="https://www.instagram.com/lumee.patisserie/?hl=en" target="_blank">Social</a></li>
       </ul>
-   </header>
-   
-</body>
-<body style="background-color: navajowhite;">
-<div> </div>
-<body>
+    </nav>
+  </header>
+
+  <main class="menu-container">
+    <div class="gallery">
+      <a target="_blank" href="images/madalinematcha.png">
+        <img src="images/madalinematcha.png" alt="Madaline Matcha">
+      </a>
+      <div class="description">Madeline Matcha</div>
+    </div>
+
+    <div class="gallery">
+      <a target="_blank" href="images/tiramisuoreo.png">
+        <img src="images/tiramisuoreo.png" alt="tiramisuoreo">
+      </a>
+      <div class="description">Tiramisu Oreo</div>
+    </div>
+
+    <div class="gallery">
+      <a target="_blank" href="images/tiramisustrawberry.png">
+        <img src="images/tiramisustrawberry.png" alt="madeline strawberry">
+      </a>
+      <div class="description">Madaline Strawberry</div>
+    </div>
+
+    <div class="gallery">
+      <a target="_blank" href="images/bananamuffin.png">
+        <img src="images/bananamuffin.png" alt="Banana Muffin">
+      </a>
+      <div class="description">Banana Muffin</div>
+    </div>
+  </main>
+
+<section class="interactive-menu">
+    <div class="category-sidebar">
+      <button class="cat-btn active" onclick="changeMenu('drinks', this)">DRINK</button>
+      <button class="cat-btn" onclick="changeMenu('eclair', this)">Eclair</button>
+      <button class="cat-btn" onclick="changeMenu('muffins', this)">Muffins</button>
+      <button class="cat-btn" onclick="changeMenu('brunch', this)">Brunch</button>
+    </div>
+
+    <div class="menu-grid" id="menu-display">
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <a href="index.html" class="footer-logo">LUMEE</a>
+      <p class="footer-tagline">Artisanal Coffee & French Patisserie</p>
+      <ul class="footer-links">
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="menus.html">Menus</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="https://www.instagram.com/lumee.patisserie/?hl=en" target="_blank">Instagram</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 Lumee Cafe. All rights reserved.</p>
+    </div>
+  </footer>
 
 
-</head>
-<body>
-   
-   <div class="covertest">
-      <img src="images/menubanner2.png" alt="banner">
-   </div>
-</body>
-</html>
+  <script>
+    const menuData = {
+      drinks: [
+        { name: "Forest Fog", img: "images/forestfog.png" },
+        { name: "Mont black", img: "images/montblanc.png" },
+        { name: "Osaka Sunset", img: "images/osakasunset.png" },
+        { name: "Coconut Matcha Cloud", img: "images/coconutmatchacloud.png" }
+      ],
+      eclair: [
+        { name: "Matcha Eclair", img: "images/matchaeclair.png" },
+        { name: "Tiramisu Madeline", img: "images/tiramisumadaline.png" },
+        { name: "Tiramisu Oreo", img: "images/tiramisuoreo.png" },
+        { name: "tiramisu strawberry", img: "images/tiramisustrawberry.png" }
+      ],
+      muffins: [
+        { name: "Banana Muffin", img: "images/bananamuffin.png" },
+        { name: "Orange Yogurt Muffin", img: "images/orangemufin.png" },
+        { name: "Apple, Salted Caramel & Mascarpone", img: "images/applemuffin.png" },
+        { name: "Rasberry Pistachio", img: "images/rasberrypistachio.png" }
+      ],
+      brunch: [
+        { name: "Shaksuka", img: "images/shakshuka.png" },
+        { name: "Egg Benedict", img: "images/eggbenedict.png" },
+        { name: "Tunacado Sandwich", img: "images/tunacadosandwich.png" },
+        { name: "King Prawn Aglio e Olio", img: "images/kingprawnaglio.png" }
+      ]
+    };
 
-</head>
-<body>
-   
-   <div class="covertest2">
-      <img src="images/menubanner1.png" alt="banner">
-   </div>
+    function changeMenu(category, clickedButton) {
+      const display = document.getElementById("menu-display");
+      const items = menuData[category];
+
+      display.innerHTML = items.map(item => `
+        <div class="menu-card">
+          <a target="_blank" href="${item.img}">
+            <img src="${item.img}" alt="${item.name}">
+          </a>
+          <p>${item.name}</p>
+        </div>
+      `).join("");
+
+      if (clickedButton) {
+        document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.remove("active"));
+        clickedButton.classList.add("active");
+      }
+    }
+
+    window.onload = () => {
+      changeMenu('drinks');
+    };
+  </script>
+
 </body>
 </html>
